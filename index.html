@@ -1,0 +1,81 @@
+<html>
+    <head>
+         <title> JOGO QUIZ EM JAVASCRIPT</title>
+         <meta charset="utf-8">  
+         <link rel="stylesheet" href="style.css">
+         <meta name="viewport">
+      
+    </head>
+    <body>
+    <div class="quiz-card">
+        <div class="placar">Pontos: <span id="pontuacao">0</span></div>
+        <h2 id="pergunta">Pergunta</h2>
+        <div class="opcoes" id="botoesOpcoes"></div>
+        <button id="btnProximo" onclick="proximaPergunta()" style="display:none; margin-top:20px; padding:10px 20px; background:#f1c40f; border:none; border-radius:5px; cursor:pointer;">Próxima</button>
+    </div>
+
+    <script>
+        const perguntas = [
+            { q: "Quantas Vezes o Brasil foi Campeão Mundial de Volei?", opcoes: ["2 títulos", "3 títulos", "6 títulos", "4 títulos"], correta: 1 },
+            { q: "Quantas vezes o Brasil foi campeão do Mundo?", opcoes: ["4", "7", "0", "5"], correta: 3 },
+            { q: "Qual é o jogador com mais títulos?", opcoes: ["Messi", "Neymar", "Cristiano Ronaldo", "Haaland"], correta: 0 },
+            { q: "Qual é o jogador brasileiro com mais  gols na Copa do Mundo?", opcoes: ["Neymar", "Romário", "Pelé", "Ronaldo"], correta: 3 },
+            { q: "Qual país ganhou a copa de 94?", opcoes: ["Alemanha", "Uruguai", "Brasil", "Suécia"], correta: 2 },
+            { q: "Qual foi o último jogador a ganhar uma bola de ouro?", opcoes: ["Gabigol", "Pelé", "Cristiano Ronaldo", "Messi"], correta: 3 },
+            { q: "Qual país ganhou a última copa?", opcoes: ["Argentina", "França", "Marrocos", "Itália"], correta: 0 },
+            { q: "Em que ano foi criado a Copa Do Mundo?", opcoes: ["1994", "1897", "1928", "1947"], correta: 2 }
+        ];
+
+        let indiceAtual = 0;
+        let pontos = 0;
+
+        function carregarPergunta() {
+            resetarEstado();
+            const p = perguntas[indiceAtual];
+            document.getElementById('pergunta').innerText = p.q;
+            const divOpcoes = document.getElementById('botoesOpcoes');
+            divOpcoes.innerHTML = '';
+            
+            p.opcoes.forEach((opcao, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = opcao;
+                btn.className = 'btn-opcao';
+                btn.onclick = () => verificarResposta(index, btn);
+                divOpcoes.appendChild(btn);
+            });
+        }
+
+        function verificarResposta(indexSelecionado, btnClicado) {
+            const p = perguntas[indiceAtual];
+            const botoes = document.querySelectorAll('.btn-opcao');
+            
+            botoes.forEach(btn => btn.disabled = true);
+
+            if (indexSelecionado === p.correta) {
+                btnClicado.classList.add('correta');
+                pontos++;
+                document.getElementById('pontuacao').innerText = pontos;
+            } else {
+                btnClicado.classList.add('errada');
+                botoes[p.correta].classList.add('correta');
+            }
+            document.getElementById('btnProximo').style.display = 'inline-block';
+        }
+
+        function proximaPergunta() {
+            indiceAtual++;
+            if (indiceAtual < perguntas.length) {
+                carregarPergunta();
+            } else {
+                document.querySelector('.quiz-card').innerHTML = '<h2>Fim de Jogo!</h2><p>Você fez ${pontos} de ${perguntas.length} pontos.</p>';
+            }
+        }
+
+        function resetarEstado() {
+            document.getElementById('btnProximo').style.display = 'none';
+        }
+
+        carregarPergunta();
+    </script>
+</body>
+</html>
